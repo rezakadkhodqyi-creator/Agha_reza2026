@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آقا رضا AI – هر کاری راهی داره</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --black: #020408;
+  --deep: #060d1a;
+  --navy: #0a1628;
+  --blue-neon: #00d4ff;
+  --blue-dim: #0066aa;
+  --gold: #f5c842;
+  --gold-dim: #a88a1a;
+  --gold-glow: #ffdd6620;
+  --white: #e8f4ff;
+  --glass: rgba(0,180,255,0.06);
+  --glass-border: rgba(0,212,255,0.18);
+  --font: 'Vazirmatn', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ── INTRO OVERLAY ── */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  opacity: 0;
+}
+
+.logo-holo {
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: .15em;
+  background: linear-gradient(135deg, var(--gold) 0%, #fff 40%, var(--blue-neon) 70%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 30px var(--gold)) drop-shadow(0 0 60px var(--blue-neon));
+  margin-bottom: 1rem;
+}
+
+.intro-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  color: var(--blue-neon);
+  text-shadow: 0 0 20px var(--blue-neon);
+  letter-spacing: .05em;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1rem 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2,4,8,.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-logo {
+  font-weight: 900;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, var(--gold), var(--blue-neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: .1em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(232,244,255,.65);
+  text-decoration: none;
+  font-size: .875rem;
+  transition: color .3s;
+}
+
+.nav-links a:hover { color: var(--blue-neon); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  color: #000 !important;
+  padding: .45rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .8rem;
+  text-decoration: none;
+  transition: box-shadow .3s, transform .2s;
+}
+
+.nav-cta:hover {
+  box-shadow: 0 0 25px var(--gold);
+  transform: translateY(-1px);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 4vw 4rem;
+  overflow: hidden;
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: .35rem 1rem;
+  font-size: .78rem;
+  color: var(--blue-neon);
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff88;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+.hero-title {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #fff 0%, var(--blue-neon) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(232,244,255,.6);
+  margin-bottom: 3rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: linear-gradient(135deg, var(--blue-neon), #0066ff);
+  color: #000;
+  padding: .85rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: box-shadow .3s, transform .2s;
+  box-shadow: 0 0 30px rgba(0,212,255,.4);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 50px rgba(0,212,255,.8);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: transparent;
+  color: var(--white);
+  padding: .85rem 2rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: .95rem;
+  text-decoration: none;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all .3s;
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  color: rgba(232,244,255,.4);
+  font-size: .75rem;
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--blue-neon), transparent);
+}
+
+@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+
+/* ── SECTIONS COMMON ── */
+section {
+  padding: 8rem 4vw;
+  position: relative;
+}
+
+.section-label {
+  font-size: .7rem;
+  letter-spacing: .3em;
+  color: var(--blue-neon);
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--blue-neon);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.section-title span {
+  background: linear-gradient(90deg, var(--blue-neon), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-desc {
+  color: rgba(232,244,255,.55);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--deep); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.service-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(15px);
+  transition: all .4s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(0,212,255,.04));
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue-neon);
+  box-shadow: 0 0 40px rgba(0,212,255,.15), 0 20px 40px rgba(0,0,0,.4);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: drop-shadow(0 0 10px var(--blue-neon));
+}
+
+.service-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: .4rem;
+}
+
+.service-desc {
+  font-size: .8rem;
+  color: rgba(232,244,255,.5);
+  line-height: 1.6;
+}
+
+/* ── CAPABILITIES ── */
+#capabilities { background: var(--black); }
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.cap-card {
+  background: linear-gradient(135deg, rgba(0,102,170,.1), rgba(245,200,66,.05));
+  border: 1px solid rgba(245,200,66,.15);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all .4s;
+}
+
+.cap-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 40px rgba(245,200,66,.1);
+}
+
+.cap-number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), transparent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+
+.cap-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+.cap-text { font-size: .85rem; color: rgba(232,244,255,.5); line-height: 1.7; }
+
+/* ── STATS ── */
+#stats {
+  background: linear-gradient(135deg, var(--deep), var(--navy));
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.stat-item {
+  padding: 2rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(15px);
+}
+
+.stat-number {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--blue-neon), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1;
+  margin-bottom: .4rem;
+}
+
+.stat-label {
+  font-size: .85rem;
+  color: rgba(232,244,255,.55);
+  font-weight: 300;
+}
+
+/* ── PROJECTS ── */
+#projects { background: var(--black); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.project-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: all .4s;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 0 50px rgba(0,212,255,.15);
+  border-color: var(--blue-neon);
+}
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #0a1628, #0d2040);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-img-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--navy), #0d1f3c);
+}
+
+.project-info { padding: 1.5rem; }
+.project-tag {
+  font-size: .68rem;
+  color: var(--blue-neon);
+  letter-spacing: .15em;
+  margin-bottom: .4rem;
+}
+.project-name { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; }
+.project-meta { font-size: .78rem; color: rgba(232,244,255,.45); }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--deep); overflow: hidden; }
+
+.reviews-track {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  animation: scrollLeft 25s linear infinite;
+  width: max-content;
+}
+
+.reviews-track:hover { animation-play-state: paused; }
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.review-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  width: 320px;
+  flex-shrink: 0;
+  backdrop-filter: blur(15px);
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: .75rem;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.review-text {
+  font-size: .88rem;
+  color: rgba(232,244,255,.75);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.review-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-dim), var(--gold-dim));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 1px solid var(--glass-border);
+}
+
+.review-name { font-size: .85rem; font-weight: 700; }
+.review-city { font-size: .72rem; color: rgba(232,244,255,.4); }
+
+/* ── SUPPORT ── */
+#support { background: var(--black); }
+
+.support-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+.support-info h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.support-info p {
+  font-size: .9rem;
+  color: rgba(232,244,255,.55);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+  font-size: .88rem;
+  color: rgba(232,244,255,.7);
+}
+
+.contact-icon {
+  font-size: 1.1rem;
+  filter: drop-shadow(0 0 6px var(--blue-neon));
+}
+
+.form-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+}
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-label {
+  display: block;
+  font-size: .8rem;
+  color: rgba(232,244,255,.6);
+  margin-bottom: .4rem;
+  font-weight: 500;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(0,0,0,.4);
+  border: 1px solid var(--glass-border);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: .9rem;
+  direction: rtl;
+  transition: border-color .3s, box-shadow .3s;
+  outline: none;
+  resize: none;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--blue-neon);
+  box-shadow: 0 0 20px rgba(0,212,255,.15);
+}
+
+.form-textarea { height: 110px; }
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+}
+
+.form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.form-success-text {
+  color: var(--blue-neon);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* ── CTA ── */
+#cta {
+  background: linear-gradient(135deg, var(--navy), #0a0f1e);
+  text-align: center;
+  padding: 10rem 4vw;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,212,255,.08) 0%, transparent 70%);
+}
+
+.cta-content { position: relative; z-index: 2; }
+
+.cta-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.cta-title span {
+  background: linear-gradient(90deg, var(--blue-neon), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-sub {
+  font-size: 1rem;
+  color: rgba(232,244,255,.5);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #000;
+  padding: 4rem 4vw 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {}
+
+.footer-logo {
+  font-size: 1.25rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--gold), var(--blue-neon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: .75rem;
+}
+
+.footer-tagline {
+  font-size: .85rem;
+  color: rgba(232,244,255,.4);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  gap: .75rem;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: .5rem;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: rgba(232,244,255,.6);
+  font-size: 1rem;
+  transition: all .3s;
+  background: var(--glass);
+}
+
+.social-link:hover {
+  border-color: var(--blue-neon);
+  color: var(--blue-neon);
+  box-shadow: 0 0 15px rgba(0,212,255,.2);
+}
+
+.footer-col h4 {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: rgba(232,244,255,.35);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+  margin-bottom: .6rem;
+}
+
+.footer-col a {
+  font-size: .85rem;
+  color: rgba(232,244,255,.55);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.footer-col a:hover { color: var(--blue-neon); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(0,212,255,.08);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .78rem;
+  color: rgba(232,244,255,.3);
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* ── GLOW ORBS ── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: .35;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: .75rem 4vw; }
+  .nav-links { display: none; }
+
+  section { padding: 5rem 5vw; }
+
+  .support-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+  .cap-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; max-width: 300px; }
+}
+
+/* ── PARALLAX DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--blue-neon), var(--gold), var(--blue-neon), transparent);
+  opacity: .3;
+  margin: 0;
+}
+
+/* ── GRID OVERLAY ── */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ── INTRO ── -->
+<div id="intro">
+  <canvas id="intro-canvas"></canvas>
+  <div class="intro-content" id="intro-content">
+    <div class="logo-holo">AGHA REZA AI</div>
+    <div class="intro-tagline">همه کار با آقا رضا</div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">AGHA REZA AI</div>
+  <ul class="nav-links">
+    <li><a href="#services">خدمات</a></li>
+    <li><a href="#capabilities">قابلیت‌ها</a></li>
+    <li><a href="#stats">آمار</a></li>
+    <li><a href="#reviews">نظرات</a></li>
+    <li><a href="https://rubika.ir/Reza_l233" target="_blank">پشتیبانی</a></li>
+  </ul>
+  <a href="https://rubika.ir/Reza_l233" target="_blank" class="nav-cta">شروع گفتگو</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="glow-orb" style="width:500px;height:500px;background:var(--blue-neon);top:-100px;right:-150px;opacity:.12;"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:var(--gold);bottom:-100px;left:-100px;opacity:.08;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      آنلاین و آماده پاسخ‌گویی
+    </div>
+
+    <h1 class="hero-title">
+      دستیار هوشمند<br>آقا رضا AI
+    </h1>
+
+    <p class="hero-sub">
+      از آموزش کامپیوتر تا امنیت سایبری، از طراحی تا تولید محتوا—<br>
+      یه دستیار هوش مصنوعی که مثل یه دوست راهنماییت می‌کنه.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="https://rubika.ir/Reza_l233" target="_blank" class="btn-primary">💬 شروع گفتگو</a>
+      <a href="#services" class="btn-secondary">🔍 مشاهده خدمات</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>اسکرول کن</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="grid-overlay"></div>
+  <div class="section-label">خدمات ما</div>
+  <h2 class="section-title reveal">هر چیزی نیاز داری<br><span>اینجاست</span></h2>
+  <p class="section-desc reveal">از مشکلات روزمره فناوری تا پروژه‌های پیشرفته—آقا رضا AI همراهته.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">💻</span>
+      <div class="service-name">آموزش کامپیوتر و لپ‌تاپ</div>
+      <div class="service-desc">آموزش کامل از صفر تا حرفه‌ای، مرحله به مرحله و صبورانه</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌐</span>
+      <div class="service-name">خدمات کافی‌نت</div>
+      <div class="service-desc">راهنمایی کامل برای انجام کارهای اینترنتی و اداری آنلاین</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📱</span>
+      <div class="service-name">آموزش اندروید</div>
+      <div class="service-desc">رفع مشکل، تنظیمات و آموزش کامل گوشی‌های اندرویدی</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📡</span>
+      <div class="service-name">اینترنت و شبکه</div>
+      <div class="service-desc">تنظیم مودم، شبکه خانگی، VPN و رفع مشکلات اتصال</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🛡️</span>
+      <div class="service-name">امنیت سایبری</div>
+      <div class="service-desc">حفاظت از اطلاعات شخصی، آنتی‌ویروس و امنیت حساب‌ها</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🎨</span>
+      <div class="service-name">طراحی بنر و پوستر</div>
+      <div class="service-desc">طراحی گرافیک حرفه‌ای برای کسب‌وکار و شبکه‌های اجتماعی</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✍️</span>
+      <div class="service-name">تولید محتوا</div>
+      <div class="service-desc">نگارش متن، کپشن، مقاله و محتوای جذاب با هوش مصنوعی</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🪟</span>
+      <div class="service-name">آموزش ویندوز</div>
+      <div class="service-desc">نصب، تنظیم، رفع مشکل و بهینه‌سازی ویندوز ۱۰ و ۱۱</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔵</span>
+      <div class="service-name">راهنمایی روبیکا</div>
+      <div class="service-desc">آموزش کامل پیام‌رسان روبیکا، کانال و شبکه اجتماعی</div>
+    </div>
+  </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🎮</span>
+      <div class="service-name">مود کردن بازی</div>
+      <div class="service-desc">راهنمایی و آموزش مود کردن بازی‌ها</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🚀</span>
+      <div class="service-name">رفع فیلتر روبیکا</div>
+      <div class="service-desc">راهنمایی برای مشکلات دسترسی و اتصال روبیکا</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CAPABILITIES ── -->
+<section id="capabilities">
+  <div class="section-label">قابلیت‌های AI</div>
+  <h2 class="section-title reveal">هوش مصنوعی<br>در <span>خدمت تو</span></h2>
+  <p class="section-desc reveal">آقا رضا AI با پیشرفته‌ترین تکنولوژی روز دنیا کار می‌کنه.</p>
+
+  <div class="cap-grid">
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۱</div>
+      <div class="cap-title">پاسخ‌گویی هوشمند</div>
+      <div class="cap-text">در هر ساعت از شبانه‌روز آماده پاسخ به سوالاتت هستم. سریع، دقیق و به زبان خودت.</div>
+    </div>
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۲</div>
+      <div class="cap-title">حل مشکلات فنی</div>
+      <div class="cap-text">از خرابی ویندوز تا مشکل شبکه—راه‌حل‌های گام به گام که واقعاً کار می‌کنن.</div>
+    </div>
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۳</div>
+      <div class="cap-title">تولید محتوا هوشمند</div>
+      <div class="cap-text">متن تبلیغاتی، مقاله، کپشن اینستاگرام—در چند ثانیه با کیفیت حرفه‌ای.</div>
+    </div>
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۴</div>
+      <div class="cap-title">طراحی تصاویر با AI</div>
+      <div class="cap-text">توصیف کن، آقا رضا AI تصویرت رو می‌سازه. از لوگو تا بنر تبلیغاتی.</div>
+    </div>
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۵</div>
+      <div class="cap-title">آموزش مرحله‌به‌مرحله</div>
+      <div class="cap-text">هیچ سوالی پیش‌پاافتاده نیست. صبورانه و با مثال توضیح می‌دم تا کامل یاد بگیری.</div>
+    </div>
+    <div class="cap-card reveal">
+      <div class="cap-number">۰۶</div>
+      <div class="cap-title">مشاوره فناوری</div>
+      <div class="cap-text">قبل از خرید گوشی، لپ‌تاپ یا هر دستگاهی—با آقا رضا مشورت کن.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="grid-overlay"></div>
+  <div style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">آمار و دستاوردها</div>
+    <h2 class="section-title reveal">ارقامی که<br><span>حرف می‌زنن</span></h2>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="12500">۰</span>
+      <div class="stat-label">کاربر فعال</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="98">۰</span>
+      <div class="stat-label">درصد رضایت کاربران</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="85000">۰</span>
+      <div class="stat-label">درخواست پاسخ‌داده‌شده</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="24">۰</span>
+      <div class="stat-label">ساعت در خدمت شما</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label">نمونه پروژه‌ها</div>
+  <h2 class="section-title reveal">کارهایی که<br><span>انجام دادیم</span></h2>
+  <p class="section-desc reveal">نمونه‌ای از پروژه‌ها و خدمات ارائه‌شده توسط آقا رضا AI.</p>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">🖥️</div></div>
+      <div class="project-info">
+        <div class="project-tag">آموزش</div>
+        <div class="project-name">آموزش کامل ویندوز ۱۱ از صفر</div>
+        <div class="project-meta">۴۸ جلسه · بیش از ۲۰۰ دانش‌آموز</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">🔒</div></div>
+      <div class="project-info">
+        <div class="project-tag">امنیت سایبری</div>
+        <div class="project-name">حفاظت از حساب‌های کاربری</div>
+        <div class="project-meta">۱۲۰۰ حساب ایمن‌سازی‌شده</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">🎨</div></div>
+      <div class="project-info">
+        <div class="project-tag">طراحی گرافیک</div>
+        <div class="project-name">طراحی بنر برای کسب‌وکارهای محلی</div>
+        <div class="project-meta">بیش از ۵۰۰ طرح تحویل‌داده‌شده</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">📡</div></div>
+      <div class="project-info">
+        <div class="project-tag">شبکه</div>
+        <div class="project-name">راه‌اندازی شبکه خانگی و اداری</div>
+        <div class="project-meta">۳۰۰ شبکه راه‌اندازی‌شده</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">✍️</div></div>
+      <div class="project-info">
+        <div class="project-tag">محتوا</div>
+        <div class="project-name">تولید محتوای شبکه‌های اجتماعی</div>
+        <div class="project-meta">۵۰۰۰+ پست تولیدشده</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">📱</div></div>
+      <div class="project-info">
+        <div class="project-tag">اندروید</div>
+        <div class="project-name">آموزش و رفع مشکل گوشی‌های اندروید</div>
+        <div class="project-meta">۸۰۰+ کاربر راهنمایی‌شده</div>
+      </div>
+    </div>
+  
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">🎮</div></div>
+      <div class="project-info">
+        <div class="project-tag">بازی</div>
+        <div class="project-name">مود کردن بازی‌های مختلف</div>
+        <div class="project-meta">پروژه‌های متعدد انجام‌شده</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><div class="project-img-inner">🔓</div></div>
+      <div class="project-info">
+        <div class="project-tag">روبیکا</div>
+        <div class="project-name">رفع فیلتر و مشکلات دسترسی روبیکا</div>
+        <div class="project-meta">راهنمایی و پشتیبانی کاربران</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews" style="padding-bottom:6rem;">
+  <div class="section-label">نظر کاربران</div>
+  <h2 class="section-title reveal">چی می‌گن<br><span>درباره‌مون</span></h2>
+
+  <div style="overflow:hidden;margin-top:3rem;">
+    <div class="reviews-track" id="reviews-track">
+      <!-- Set 1 -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">آقا رضا AI واقعاً مثل یه دوست باهاتون صحبت می‌کنه. مشکل ویندوزم رو در کمتر از ۱۰ دقیقه حل کرد!</div>
+        <div class="review-author">
+          <div class="review-avatar">👨</div>
+          <div>
+            <div class="review-name">محمد رضایی</div>
+            <div class="review-city">تهران</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">توضیحاتش خیلی ساده و قابل فهمه. حتی مادرم که هیچی از کامپیوتر بلد نیست، راحت یاد گرفت.</div>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">زهرا احمدی</div>
+            <div class="review-city">اصفهان</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">برای امنیت حساب‌هام راهنماییم کرد. الان خیالم راحته که اطلاعاتم در امانه.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨‍💼</div>
+          <div>
+            <div class="review-name">علی کریمی</div>
+            <div class="review-city">مشهد</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">طراحی بنر برای مغازه‌ام رو آقا رضا AI انجام داد. نتیجه خیلی حرفه‌ای بود!</div>
+        <div class="review-author">
+          <div class="review-avatar">🧑‍🎨</div>
+          <div>
+            <div class="review-name">سارا موسوی</div>
+            <div class="review-city">شیراز</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">مشکل اتصال اینترنتم ماه‌ها بود که حل نمیشد. آقا رضا AI در یه ساعت درستش کرد.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨‍💻</div>
+          <div>
+            <div class="review-name">حسین نصیری</div>
+            <div class="review-city">تبریز</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">برای روبیکا کمکم کرد. الان کانالم رو راه انداختم و دارم محتوا تولید می‌کنم. ممنون!</div>
+        <div class="review-author">
+          <div class="review-avatar">🙋‍♀️</div>
+          <div>
+            <div class="review-name">مریم جعفری</div>
+            <div class="review-city">اهواز</div>
+          </div>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate for infinite scroll) -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">آقا رضا AI واقعاً مثل یه دوست باهاتون صحبت می‌کنه. مشکل ویندوزم رو در کمتر از ۱۰ دقیقه حل کرد!</div>
+        <div class="review-author">
+          <div class="review-avatar">👨</div>
+          <div>
+            <div class="review-name">محمد رضایی</div>
+            <div class="review-city">تهران</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">توضیحاتش خیلی ساده و قابل فهمه. حتی مادرم که هیچی از کامپیوتر بلد نیست، راحت یاد گرفت.</div>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">زهرا احمدی</div>
+            <div class="review-city">اصفهان</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">برای امنیت حساب‌هام راهنماییم کرد. الان خیالم راحته که اطلاعاتم در امانه.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨‍💼</div>
+          <div>
+            <div class="review-name">علی کریمی</div>
+            <div class="review-city">مشهد</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">طراحی بنر برای مغازه‌ام رو آقا رضا AI انجام داد. نتیجه خیلی حرفه‌ای بود!</div>
+        <div class="review-author">
+          <div class="review-avatar">🧑‍🎨</div>
+          <div>
+            <div class="review-name">سارا موسوی</div>
+            <div class="review-city">شیراز</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">مشکل اتصال اینترنتم ماه‌ها بود که حل نمیشد. آقا رضا AI در یه ساعت درستش کرد.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨‍💻</div>
+          <div>
+            <div class="review-name">حسین نصیری</div>
+            <div class="review-city">تبریز</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">برای روبیکا کمکم کرد. الان کانالم رو راه انداختم و دارم محتوا تولید می‌کنم. ممنون!</div>
+        <div class="review-author">
+          <div class="review-avatar">🙋‍♀️</div>
+          <div>
+            <div class="review-name">مریم جعفری</div>
+            <div class="review-city">اهواز</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SUPPORT ── -->
+<section id="support">
+  <div class="grid-overlay"></div>
+  <div class="section-label">پشتیبانی آنلاین</div>
+  <h2 class="section-title reveal">باهامون<br><span>در تماس باش</span></h2>
+
+  <div class="support-wrapper">
+    <div class="support-info reveal">
+      <h3>همیشه در کنارتم 🤝</h3>
+      <p>هر سوالی داری، هر مشکلی پیش اومده—فقط پیام بده. آقا رضا AI در اسرع وقت پاسخ می‌ده و کنارت می‌مونه تا مشکلت حل بشه.</p>
+
+      
+      
+      
+      <div class="contact-item"><span class="contact-icon">🆔</span> ID: <strong>Reza_l233</strong></div>
+    
+<div style="margin-top:20px;">
+<a href="#" class="btn-primary" style="text-decoration:none;">🔵 آیدی روبیکا: Reza_l233</a>
+</div>
+
+
+    <div class="form-card reveal" id="form-card">
+      <div id="form-container">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;color:var(--blue-neon);">ارسال پیام</h3>
+        <div class="form-group">
+          <label class="form-label">نام شما</label>
+          <input type="text" class="form-input" id="f-name" placeholder="مثلاً: علی احمدی">
+        </div>
+        <div class="form-group">
+          <label class="form-label">شماره تماس</label>
+          <input type="tel" class="form-input" id="f-phone" placeholder="۰۹۱۲...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">موضوع</label>
+          <input type="text" class="form-input" id="f-subject" placeholder="مثلاً: مشکل اتصال اینترنت">
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن پیام</label>
+          <textarea class="form-textarea" id="f-msg" placeholder="مشکل یا سوال خود را اینجا بنویسید..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">
+          ارسال پیام ✉️
+        </button>
+      </div>
+
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">✅</div>
+        <div class="form-success-text">
+          داداش، پیام شما با موفقیت ثبت شد.<br>
+          تیم پشتیبانی در اولین فرصت پاسخ می‌دهد.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <div class="glow-orb" style="width:600px;height:600px;background:var(--blue-neon);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.06;filter:blur(120px);"></div>
+  <div class="cta-content">
+    <div class="section-label" style="justify-content:center;">همین الان شروع کن</div>
+    <h2 class="cta-title reveal">
+      آماده‌ای با<br><span>آقا رضا AI</span> شروع کنی؟
+    </h2>
+    <p class="cta-sub reveal">هیچ سوالی احمقانه نیست. هیچ مشکلی حل‌نشدنی نیست.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://rubika.ir/Reza_l233" target="_blank" class="btn-primary">💬 شروع گفتگو</a>
+      <a href="tel:+98" class="btn-secondary">📞 تماس مستقیم</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">AGHA REZA AI</div>
+      <div class="footer-tagline">همه کار با آقا رضا</div>
+      <div class="social-links">
+        <a href="#" class="social-link" title="روبیکا">🔵</a>
+        <a href="#" class="social-link" title="اینستاگرام">📸</a>
+        <a href="#" class="social-link" title="تلگرام">✈️</a>
+        <a href="#" class="social-link" title="یوتیوب">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>خدمات</h4>
+      <ul>
+        <li><a href="#">آموزش کامپیوتر</a></li>
+        <li><a href="#">امنیت سایبری</a></li>
+        <li><a href="#">طراحی گرافیک</a></li>
+        <li><a href="#">تولید محتوا</a></li>
+        <li><a href="#">آموزش اندروید</a></li>
+        <li><a href="#">شبکه و اینترنت</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>اطلاعات</h4>
+      <ul>
+        <li><a href="#">درباره ما</a></li>
+        <li><a href="#">تماس با ما</a></li>
+        <li><a href="#">قوانین و مقررات</a></li>
+        <li><a href="#">حریم خصوصی</a></li>
+        <li><a href="#">سوالات متداول</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ۱۴۰۳ آقا رضا AI — تمام حقوق محفوظ است.</span>
+    <span>ساخته‌شده با ❤️ برای کاربران ایرانی</span>
+  </div>
+</footer>
+
+<script>
+// ── INTRO ANIMATION ──
+const introCanvas = document.getElementById('intro-canvas');
+const introCtx = introCanvas.getContext('2d');
+
+function resizeIntroCanvas() {
+  introCanvas.width = window.innerWidth;
+  introCanvas.height = window.innerHeight;
+}
+resizeIntroCanvas();
+window.addEventListener('resize', resizeIntroCanvas);
+
+// Particles
+const particles = [];
+const PARTICLE_COUNT = 300;
+
+class Particle {
+  constructor() { this.reset(true); }
+  reset(random = false) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = random ? Math.random() * Math.max(introCanvas.width, introCanvas.height) : Math.max(introCanvas.width, introCanvas.height) * 0.6 + Math.random() * 200;
+    this.x = introCanvas.width / 2 + Math.cos(angle) * dist;
+    this.y = introCanvas.height / 2 + Math.sin(angle) * dist;
+    this.tx = introCanvas.width / 2 + (Math.random() - 0.5) * 80;
+    this.ty = introCanvas.height / 2 + (Math.random() - 0.5) * 50;
+    this.color = Math.random() > 0.5 ? '#00d4ff' : '#f5c842';
+    this.size = Math.random() * 2 + 0.5;
+    this.speed = Math.random() * 0.02 + 0.005;
+    this.progress = random ? Math.random() : 0;
+    this.alpha = 0;
+  }
+  update() {
+    this.progress = Math.min(1, this.progress + this.speed);
+    const ease = 1 - Math.pow(1 - this.progress, 3);
+    this.cx = this.x + (this.tx - this.x) * ease;
+    this.cy = this.y + (this.ty - this.y) * ease;
+    this.alpha = this.progress < 0.5 ? this.progress * 2 : (1 - this.progress) * 2;
+  }
+  draw(ctx) {
+    ctx.save();
+    ctx.globalAlpha = this.alpha * 0.8;
+    ctx.fillStyle = this.color;
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.arc(this.cx, this.cy, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+// Circuit lines
+const lines = [];
+function makeLines() {
+  lines.length = 0;
+  const corners = [
+    {x: 0, y: 0},
+    {x: introCanvas.width, y: 0},
+    {x: 0, y: introCanvas.height},
+    {x: introCanvas.width, y: introCanvas.height}
+  ];
+  corners.forEach(c => {
+    for (let i = 0; i < 3; i++) {
+      const mx = introCanvas.width / 2;
+      const my = introCanvas.height / 2;
+      lines.push({
+        x1: c.x, y1: c.y,
+        x2: mx + (Math.random() - 0.5) * 200,
+        y2: my + (Math.random() - 0.5) * 100,
+        progress: 0,
+        color: Math.random() > 0.5 ? '#00d4ff' : '#f5c842',
+        speed: 0.008 + Math.random() * 0.012
+      });
+    }
+  });
+}
+makeLines();
+
+let introPhase = 0; // 0=lines, 1=particles, 2=logo, 3=exit
+let phaseTimer = 0;
+const logoEl = document.getElementById('intro-content');
+
+function animateIntro() {
+  if (introPhase > 3) return;
+  requestAnimationFrame(animateIntro);
+  phaseTimer++;
+
+  introCtx.fillStyle = 'rgba(0,0,0,0.12)';
+  introCtx.fillRect(0, 0, introCanvas.width, introCanvas.height);
+
+  // Draw lines
+  lines.forEach(l => {
+    if (introPhase < 2) {
+      l.progress = Math.min(1, l.progress + l.speed);
+    }
+    const cx = l.x1 + (l.x2 - l.x1) * l.progress;
+    const cy = l.y1 + (l.y2 - l.y1) * l.progress;
+    introCtx.save();
+    introCtx.strokeStyle = l.color;
+    introCtx.lineWidth = 0.8;
+    introCtx.globalAlpha = 0.35;
+    introCtx.shadowColor = l.color;
+    introCtx.shadowBlur = 4;
+    introCtx.beginPath();
+    introCtx.moveTo(l.x1, l.y1);
+    introCtx.lineTo(cx, cy);
+    introCtx.stroke();
+    introCtx.restore();
+  });
+
+  // Particles phase
+  if (introPhase >= 1) {
+    particles.forEach(p => {
+      p.update();
+      p.draw(introCtx);
+    });
+  }
+
+  // Phase transitions
+  if (introPhase === 0 && phaseTimer > 90) { introPhase = 1; phaseTimer = 0; }
+  if (introPhase === 1 && phaseTimer > 80) {
+    introPhase = 2; phaseTimer = 0;
+    gsap.to(logoEl, { opacity: 1, duration: 1.2, ease: 'power2.out' });
+  }
+  if (introPhase === 2 && phaseTimer > 120) {
+    introPhase = 3; phaseTimer = 0;
+    gsap.to('#intro', {
+      opacity: 0,
+      duration: 1.5,
+      delay: 0.5,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        document.getElementById('intro').style.display = 'none';
+        introPhase = 4;
+      }
+    });
+  }
+}
+
+animateIntro();
+
+// ── HERO THREE.JS ──
+const heroCanvas = document.getElementById('hero-canvas');
+let heroScene, heroCamera, heroRenderer, heroParticles;
+
+function initHero() {
+  heroScene = new THREE.Scene();
+  heroCamera = new THREE.PerspectiveCamera(60, heroCanvas.offsetWidth / heroCanvas.offsetHeight, 0.1, 1000);
+  heroCamera.position.z = 5;
+
+  heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+  heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  heroRenderer.setSize(heroCanvas.offsetWidth, heroCanvas.offsetHeight);
+
+  // Particle field
+  const geo = new THREE.BufferGeometry();
+  const count = 2000;
+  const pos = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 20;
+    pos[i * 3 + 1] = (Math.random() - 0.5) * 20;
+    pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+
+    const isBlue = Math.random() > 0.4;
+    if (isBlue) { colors[i*3] = 0; colors[i*3+1] = 0.83; colors[i*3+2] = 1; }
+    else { colors[i*3] = 0.96; colors[i*3+1] = 0.78; colors[i*3+2] = 0.26; }
+  }
+
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({ size: 0.04, vertexColors: true, transparent: true, opacity: 0.7 });
+  heroParticles = new THREE.Points(geo, mat);
+  heroScene.add(heroParticles);
+
+  // Torus ring
+  const torusGeo = new THREE.TorusGeometry(2.5, 0.02, 16, 100);
+  const torusMat = new THREE.MeshBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.2 });
+  const torus = new THREE.Mesh(torusGeo, torusMat);
+  heroScene.add(torus);
+
+  const torus2 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.2, 0.01, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xf5c842, transparent: true, opacity: 0.12 })
+  );
+  torus2.rotation.x = Math.PI / 3;
+  heroScene.add(torus2);
+
+  function animateHero() {
+    requestAnimationFrame(animateHero);
+    heroParticles.rotation.y += 0.0008;
+    heroParticles.rotation.x += 0.0002;
+    torus.rotation.z += 0.003;
+    torus2.rotation.y += 0.002;
+    heroRenderer.render(heroScene, heroCamera);
+  }
+  animateHero();
+
+  window.addEventListener('resize', () => {
+    heroCamera.aspect = heroCanvas.offsetWidth / heroCanvas.offsetHeight;
+    heroCamera.updateProjectionMatrix();
+    heroRenderer.setSize(heroCanvas.offsetWidth, heroCanvas.offsetHeight);
+  });
+}
+
+// Init after intro
+setTimeout(initHero, 500);
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target) {
+  let current = 0;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  const interval = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = new Intl.NumberFormat('fa-IR').format(Math.round(current));
+    if (current >= target) clearInterval(interval);
+  }, 16);
+}
+
+const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+const statObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target, parseInt(e.target.dataset.target));
+      statObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(s => statObs.observe(s));
+
+// ── FORM ──
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const subject = document.getElementById('f-subject').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+
+  if (!name || !phone || !subject || !msg) {
+    alert('لطفاً همه فیلدها را پر کنید.');
+    return;
+  }
+
+  document.getElementById('form-container').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+// ── PARALLAX on mouse ──
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  if (heroParticles) {
+    heroParticles.rotation.y = x * 0.1;
+    heroParticles.rotation.x = y * 0.05;
+  }
+});
+</script>
+</body>
+</html>
